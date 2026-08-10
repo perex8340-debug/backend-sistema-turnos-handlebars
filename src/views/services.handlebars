@@ -1,0 +1,16 @@
+<h1>Servicios disponibles</h1>
+<p class="hint">Los servicios nuevos se agregan en tiempo real sin recargar la página.</p>
+<ul id="services-list">
+  {{#each services}}
+    <li class="service-card {{#unless available}}unavailable{{/unless}}" data-id="{{_id}}">
+      <h2>{{name}}</h2>
+      <p class="description">{{description}}</p>
+      <p class="meta">Categoría: {{category}} · Duración: {{duration}} min · Precio: ${{price}}</p>
+      <span class="badge {{#if available}}ok{{else}}no{{/if}}">
+        {{#if available}}Disponible{{else}}No disponible{{/if}}
+      </span>
+    </li>
+  {{else}}
+    <li class="empty">No hay servicios cargados.</li>
+  {{/each}}
+</ul>

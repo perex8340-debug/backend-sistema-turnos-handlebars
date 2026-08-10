@@ -1,0 +1,36 @@
+<h1>Disponibilidad de turnos</h1>
+<table>
+  <thead>
+    <tr>
+      <th>Servicio</th>
+      <th>Precio</th>
+      <th>Turnos reservados</th>
+      <th>Disponibles</th>
+    </tr>
+  </thead>
+  <tbody>
+    {{#each availability}}
+      <tr>
+        <td>{{name}}</td>
+        <td>${{price}}</td>
+        <td>{{booked}} / {{totalSlots}}</td>
+        <td>{{available}}</td>
+      </tr>
+    {{else}}
+      <tr>
+        <td colspan="4" class="empty">Sin servicios cargados.</td>
+      </tr>
+    {{/each}}
+  </tbody>
+</table>
+
+<h2>Reservas recientes</h2>
+<ul id="bookings-list">
+  {{#each bookings}}
+    <li>
+      <strong>{{user}}</strong> — {{date}} a las {{time}} ({{services.length}} servicio(s))
+    </li>
+  {{else}}
+    <li class="empty">No hay reservas.</li>
+  {{/each}}
+</ul>
